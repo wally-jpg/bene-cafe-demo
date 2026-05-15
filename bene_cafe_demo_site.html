@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bene Café | Demo Website Concept</title>
+  <meta name="description" content="Demo website concept for Bene Café, a modern café in Northern Ireland." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: #fbf5ea;
+      color: #25180f;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .demo-banner {
+      background: #2e2118;
+      color: #f7e8cf;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 245, 234, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(46, 33, 24, 0.12);
+    }
+
+    nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .logo span {
+      color: #9b5c32;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+      color: #5f4938;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: #9b5c32;
+    }
+
+    .nav-btn {
+      background: #25180f;
+      color: #fff7eb;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 5rem 1.2rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #efe0ca;
+      color: #7d4a27;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      margin-bottom: 1.3rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-text p {
+      color: #6a5442;
+      max-width: 560px;
+      font-size: 1.12rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.85rem 1.15rem;
+      border-radius: 14px;
+      font-weight: 900;
+    }
+
+    .primary-btn {
+      background: #9b5c32;
+      color: #fff7eb;
+      box-shadow: 0 18px 35px rgba(155, 92, 50, 0.25);
+    }
+
+    .secondary-btn {
+      background: #fffaf2;
+      color: #25180f;
+      border: 1px solid rgba(37, 24, 15, 0.14);
+    }
+
+    .hero-card {
+      min-height: 600px;
+      border-radius: 36px;
+      background:
+        linear-gradient(rgba(37,24,15,0.02), rgba(37,24,15,0.32)),
+        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(37, 24, 15, 0.22);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: 1.4rem;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.55);
+    }
+
+    .floating-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .floating-card p {
+      color: #6a5442;
+      font-size: 0.95rem;
+    }
+
+    section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 4.5rem 1.2rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      color: #6a5442;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: #fffaf2;
+      border: 1px solid rgba(37, 24, 15, 0.1);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 16px 35px rgba(37, 24, 15, 0.06);
+    }
+
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-content {
+      padding: 1.2rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-content p {
+      color: #6a5442;
+      font-size: 0.96rem;
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .about-panel {
+      background: #2e2118;
+      color: #fff7eb;
+      border-radius: 32px;
+      padding: 2rem;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about-panel h2 {
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      margin-bottom: 1rem;
+    }
+
+    .about-panel p {
+      color: #ead8c1;
+      margin-bottom: 1rem;
+    }
+
+    .about-image {
+      border-radius: 32px;
+      min-height: 440px;
+      background:
+        linear-gradient(rgba(37,24,15,0.05), rgba(37,24,15,0.22)),
+        url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1300&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .review {
+      background: #fffaf2;
+      border: 1px solid rgba(37, 24, 15, 0.1);
+      border-radius: 24px;
+      padding: 1.35rem;
+    }
+
+    .stars {
+      color: #9b5c32;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+      font-weight: 900;
+    }
+
+    .review p {
+      color: #5f4938;
+      margin-bottom: 1rem;
+    }
+
+    .review strong {
+      color: #25180f;
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1rem;
+    }
+
+    .location-card {
+      background: #fffaf2;
+      border: 1px solid rgba(37, 24, 15, 0.1);
+      border-radius: 28px;
+      padding: 1.5rem;
+    }
+
+    .location-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .location-card p {
+      color: #6a5442;
+      margin-bottom: 0.8rem;
+    }
+
+    iframe {
+      width: 100%;
+      min-height: 360px;
+      border: 0;
+      border-radius: 28px;
+      filter: saturate(0.95) contrast(1.02);
+    }
+
+    .cta {
+      max-width: none;
+      margin-top: 2rem;
+      background: #9b5c32;
+      color: #fff7eb;
+      text-align: center;
+      padding: 5rem 1.2rem;
+    }
+
+    .cta-inner {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: #f4e1ca;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta .primary-btn {
+      background: #fff7eb;
+      color: #25180f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.2rem;
+      color: #7d6855;
+      border-top: 1px solid rgba(37, 24, 15, 0.1);
+    }
+
+    @media (max-width: 880px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .about-wrap,
+      .location {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .hero-card {
+        min-height: 460px;
+      }
+
+      .cards,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">Demo website concept — not the official Bene Café website</div>
+
+  <header>
+    <nav>
+      <a class="logo" href="#top">Bene<span>Café</span></a>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Visit</a>
+      </div>
+      <a class="nav-btn" href="#location">Find us</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">Coffee • Brunch • Local café</span>
+        <h1>A warmer online home for Bene Café.</h1>
+        <p>
+          A modern mobile-friendly website concept designed to help customers quickly find the menu,
+          location, opening times, social links and café atmosphere in one place.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#menu">View menu concept</a>
+          <a class="secondary-btn" href="#location">Location & hours</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="floating-card">
+          <h2>Built for mobile customers</h2>
+          <p>Quick access to menu highlights, maps, opening details and contact information.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-head">
+        <h2>Menu highlights</h2>
+        <p>A simple preview section that can be replaced with Bene Café’s real menu, prices and photos.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="card-content">
+            <h3>Fresh coffee</h3>
+            <p>Espresso, cappuccino, latte and iced coffee options displayed clearly for mobile visitors.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="card-content">
+            <h3>Breakfast & brunch</h3>
+            <p>A dedicated section for breakfast favourites, lunch plates, specials and café deals.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="card-content">
+            <h3>Sweet treats</h3>
+            <p>Perfect for showing cakes, pastries, traybakes and daily specials with strong photos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-wrap">
+        <div class="about-panel">
+          <div>
+            <h2>Give customers a reason to visit.</h2>
+            <p>
+              A proper website helps a café look more established, appear in Google searches,
+              and give customers everything they need before visiting.
+            </p>
+            <p>
+              This demo focuses on atmosphere, food, coffee, location and quick information rather than clutter.
+            </p>
+          </div>
+          <a class="primary-btn" href="#location">See location</a>
+        </div>
+        <div class="about-image" aria-label="Cafe interior"></div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="section-head">
+        <h2>Customer trust</h2>
+        <p>Review cards and social proof can help convert people who find the café through Google or Facebook.</p>
+      </div>
+
+      <div class="review-grid">
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Lovely coffee, friendly staff and a relaxed atmosphere.”</p>
+          <strong>Example review</strong>
+        </article>
+
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Great spot for breakfast and catching up with friends.”</p>
+          <strong>Example review</strong>
+        </article>
+
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Easy to find, good food and a proper local café feel.”</p>
+          <strong>Example review</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="section-head">
+        <h2>Visit Bene Café</h2>
+        <p>Replace this section with their real address, opening hours, phone number and Google Maps location.</p>
+      </div>
+
+      <div class="location">
+        <div class="location-card">
+          <h3>Bene Café</h3>
+          <p><strong>Address:</strong><br>Address to be confirmed</p>
+          <p><strong>Opening hours:</strong><br>Opening times to be confirmed</p>
+          <p><strong>Phone:</strong><br>Phone number to be confirmed</p>
+          <p><strong>Social:</strong><br>Facebook / Instagram links can be added here.</p>
+          <a class="primary-btn" href="#top">Back to top</a>
+        </div>
+
+        <iframe
+          title="Bene Café map placeholder"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Northern%20Ireland&output=embed">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-inner">
+        <h2>A cleaner site for more customers.</h2>
+        <p>
+          This concept can be turned into a real website with the café’s own photos,
+          real menu, address, contact details and social links.
+        </p>
+        <a class="primary-btn" href="#menu">View demo sections</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Demo concept created for presentation purposes only.</p>
+    <p>All images are placeholders and should be replaced with real Bene Café photography before launch.</p>
+  </footer>
+</body>
+</html>
